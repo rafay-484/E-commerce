@@ -9,8 +9,10 @@ import ProductScreen from './screens/ProductScreen';
 import LoginScreen from './screens/LoginScreen';
 import RegisterScreen from './screens/RegisterScreen';
 import CartScreen from './screens/CartScreen';
+import CheckoutScreen from './screens/CheckoutScreen';
 import AddProductScreen from './screens/AddProductScreen';
 import SellerDashboardScreen from './screens/SellerDashboardScreen';
+import OrderScreen from './screens/OrderScreen';
 
 const App = () => {
   return (
@@ -27,6 +29,8 @@ const App = () => {
                   <Route path="/login" element={<LoginScreen />} />
                   <Route path="/register" element={<RegisterScreen />} />
                   <Route path="/cart" element={<CartScreen />} />
+                  <Route path="/checkout" element={<CheckoutScreen />} />
+                  <Route path="/order/:id" element={<OrderScreen />} />
                   <Route path="/add-product" element={<AddProductScreen />} />
                   <Route path="/seller/dashboard" element={<SellerDashboardScreen />} />
                 </Routes>

@@ -1,0 +1,15 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: ecommerce-alerts
+spec:
+  groups:
+    - name: ecommerce
+      rules:
+        - alert: HighCheckoutFailureRate
+          expr: rate(checkout_failures_total[5m]) > 0.05
+          for: 2m
+          labels:
+            severity: critical
+          annotations:
+            summary: Checkout failure rate above 5 percent for 2+ minutes

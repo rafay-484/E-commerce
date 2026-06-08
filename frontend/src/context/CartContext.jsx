@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import axios from 'axios';
 
 const CartContext = createContext();
 
@@ -9,6 +10,20 @@ export const CartProvider = ({ children }) => {
 
   useEffect(() => {
     localStorage.setItem('cartItems', JSON.stringify(cartItems));
+  }, [cartItems]);
+
+  useEffect(() => {
+    const syncCartState = async () => {
+      try {
+        await axios.post('/api/telemetry/cart-state', {
+          active: cartItems.length > 0,
+        });
+      } catch (error) {
+        console.error('Unable to sync cart metrics', error);
+      }
+    };
+
+    syncCartState();
   }, [cartItems]);
 
   const addToCart = (product) => {

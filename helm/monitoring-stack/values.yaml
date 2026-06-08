@@ -1,0 +1,41 @@
+prometheus:
+  server:
+    persistentVolume:
+      enabled: false
+    resources: {}
+    extraScrapeConfigs: |
+      - job_name: 'ecommerce-app'
+        metrics_path: /metrics
+        static_configs:
+          - targets: ['ecommerce-app:3000']
+
+grafana:
+  adminUser: admin
+  adminPassword: admin123
+  service:
+    type: ClusterIP
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      searchNamespace: ALL
+    datasources:
+      enabled: true
+      label: grafana_datasource
+      searchNamespace: ALL
+  dashboardProviders:
+    dashboardproviders.yaml:
+      apiVersion: 1
+      providers:
+        - name: default
+          orgId: 1
+          folder: ''
+          type: file
+          disableDeletion: false
+          editable: true
+          options:
+            path: /var/lib/grafana/dashboards/default
+  dashboardsConfigMaps:
+    default: ecommerce-dashboard
+  persistence:
+    enabled: false

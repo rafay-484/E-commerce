@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useCart } from '../context/CartContext';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const CartScreen = () => {
   const { cartItems, removeFromCart, updateQty, clearCart } = useCart();
   const [total, setTotal] = useState(0);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const totalPrice = cartItems.reduce((acc, item) => acc + item.price * item.qty, 0);
@@ -65,7 +66,7 @@ const CartScreen = () => {
                 <span>${total.toFixed(2)}</span>
               </div>
             </div>
-            <button className="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 font-bold transition-colors mb-3">
+            <button onClick={() => navigate('/checkout')} className="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 font-bold transition-colors mb-3">
               Proceed to Checkout
             </button>
             <button onClick={clearCart} className="w-full bg-gray-200 text-gray-800 py-2 rounded hover:bg-gray-300 text-sm">
